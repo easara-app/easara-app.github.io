@@ -7,40 +7,53 @@
   <meta name="description" content="Easara Privacy Policy. Your data stays on your device. No tracking. No cloud.">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #FAFAFA;
       color: #1E1E2E;
       line-height: 1.7;
-      padding: 0 16px;
     }
-    .nav {
+
+    /* Nav bar — matches main site */
+    .nav-bar {
+      background: linear-gradient(150deg, #2EC4B6 0%, #1A936F 100%);
+      padding: 16px 20px;
+    }
+    .nav-inner {
       max-width: 680px;
       margin: 0 auto;
-      padding: 20px 0;
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .nav img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav a { text-decoration: none; color: #1A936F; font-weight: 700; font-size: 16px; }
+    .nav-inner img { width: 36px; height: 36px; border-radius: 10px; }
+    .nav-inner a { text-decoration: none; color: white; font-weight: 700; font-size: 17px; }
+
+    /* Hero header */
+    .page-header {
+      background: linear-gradient(150deg, #2EC4B6 0%, #1A936F 100%);
+      padding: 40px 20px 48px;
+      text-align: center;
+      color: white;
+    }
+    .page-header h1 {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 15px;
+      opacity: 0.8;
+    }
+
+    /* Content */
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 20px 0 80px;
-    }
-    h1 {
-      font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #1A936F;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #6B7280;
-      margin-bottom: 36px;
+      padding: 40px 20px 80px;
     }
     h2 {
       font-size: 20px;
@@ -70,29 +83,44 @@
     }
     a { color: #1A936F; text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    /* Footer — matches main site */
     .footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid #e5e7eb;
-      font-size: 13px;
-      color: #9ca3af;
+      background: #1E1E2E;
+      color: rgba(255,255,255,0.6);
       text-align: center;
+      padding: 40px 20px;
     }
-    .footer a { color: #9ca3af; margin: 0 12px; }
-    .footer a:hover { color: #1A936F; }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .footer a:hover { color: #2EC4B6; }
+    .footer .copy { font-size: 13px; opacity: 0.5; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <a href="/">
-      <img src="assets/icon.png" alt="Easara">
-    </a>
-    <a href="/">Easara</a>
-  </nav>
 
-  <div class="container">
+  <!-- Nav -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="/"><img src="assets/icon.png" alt="Easara"></a>
+      <a href="/">Easara</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header">
     <h1>Privacy Policy</h1>
-    <p class="subtitle">Last updated: March 2026</p>
+    <p>Last updated: March 2026</p>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
 
     <h2>Overview</h2>
     <p>Easara ("the App") is a personal productivity and wellness app built for your daily self-management. We take your privacy seriously. This policy explains what data the App collects, how it is used, and your rights.</p>
@@ -149,13 +177,17 @@
     <p>If you have questions about this privacy policy, contact us at:</p>
     <p><a href="mailto:easara.app@gmail.com">easara.app@gmail.com</a></p>
 
-    <div class="footer">
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
       <a href="/">Home</a>
       <a href="https://www.instagram.com/easara.app/">Instagram</a>
       <a href="mailto:easara.app@gmail.com">Contact</a>
-      <br><br>
-      &copy; 2026 AshVidya Digital. All rights reserved.
     </div>
-  </div>
+    <p class="copy">&copy; 2026 AshVidya Digital. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
