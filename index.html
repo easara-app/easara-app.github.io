@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easara — Plan your day. Protect your peace.</title>
+  <meta name="description" content="Easara is your daily productivity & wellness companion. Smart tasks, AI planner, mood tracking, breathing exercises, focus timer, journaling — all in one calm, beautiful app. Free on Android.">
+  <meta name="keywords" content="productivity app, wellness app, task manager, AI planner, mood tracker, breathing exercises, pomodoro timer, journal, habit tracker, self care app, India">
+  <meta name="theme-color" content="#1A936F">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Easara — Plan your day. Protect your peace.">
+  <meta property="og:description" content="Smart tasks, AI planner, mood tracking, breathing & focus timer — all in one calm app.">
+  <meta property="og:image" content="assets/feature.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://easara-app.github.io">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Easara — Plan your day. Protect your peace.">
+  <meta name="twitter:description" content="Smart tasks, AI planner, mood tracking & breathing — all in one app.">
+  <meta name="twitter:image" content="assets/feature.png">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FAFAFA;
+      color: #1E1E2E;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes scrollX {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .fade-up { animation: fadeUp 0.8s ease-out both; }
+    .fade-up-delay-1 { animation-delay: 0.1s; }
+    .fade-up-delay-2 { animation-delay: 0.2s; }
+    .fade-up-delay-3 { animation-delay: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(150deg, #2EC4B6 0%, #1A936F 50%, #155E4C 100%);
+      color: white;
+      padding: 40px 20px 0;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 0;
+    }
+
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      background: linear-gradient(150deg, #2EC4B6 0%, #1A936F 50%, #155E4C 100%);
+      z-index: -1;
+    }
+
+    .hero-left {
+      padding: 40px 0 60px 20px;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-top: 20px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .hero .tagline {
+      font-size: 18px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-bottom: 28px;
+      max-width: 400px;
+    }
+
+    .hero .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-primary { background: white; color: #1A936F; }
+    .btn-primary:hover { background: #f0faf7; }
+    .btn-outline { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.15); }
+    .btn-dark { background: #1A936F; color: white; }
+    .btn-dark:hover { background: #15795c; }
+
+    /* Phone mockup in hero */
+    .hero-phone {
+      position: relative;
+      z-index: 2;
+      max-width: 320px;
+    }
+
+    .hero-phone img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* ===== SOCIAL PROOF ===== */
+    .social-proof {
+      background: white;
+      padding: 32px 20px;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .proof-row {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .proof-item {
+      text-align: center;
+    }
+
+    .proof-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #1A936F;
+    }
+
+    .proof-label {
+      font-size: 13px;
+      color: #6B7280;
+      font-weight: 500;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1A936F;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 17px;
+      color: #6B7280;
+      margin-bottom: 56px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      border: 1px solid #f0f0f0;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2EC4B6, #1A936F);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-emoji { font-size: 40px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #6B7280; line-height: 1.6; }
+
+    /* ===== SCREENSHOT SHOWCASE ===== */
+    .showcase {
+      background: linear-gradient(150deg, #1E1E2E 0%, #2D2D44 100%);
+      padding: 80px 20px;
+      overflow: hidden;
+    }
+
+    .showcase .section-label { color: #2EC4B6; }
+    .showcase .section-title { color: white; }
+    .showcase .section-subtitle { color: rgba(255,255,255,0.6); }
+
+    .screenshot-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 40px 20px;
+      scrollbar-width: none;
+    }
+
+    .screenshot-scroll::-webkit-scrollbar { display: none; }
+
+    .screenshot-item {
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      text-align: center;
+    }
+
+    .screenshot-item img {
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+
+    .screenshot-item img:hover { transform: scale(1.05); }
+
+    .screenshot-item .caption {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* ===== AI PLANNER HIGHLIGHT ===== */
+    .highlight {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .highlight-text .section-label { text-align: left; }
+    .highlight-text h2 { text-align: left; font-size: 36px; font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; }
+    .highlight-text p { font-size: 16px; color: #6B7280; line-height: 1.7; margin-bottom: 24px; }
+
+    .highlight-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .highlight-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1E1E2E;
+    }
+
+    .highlight-feature .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #E0F5F3;
+      color: #1A936F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .highlight-phone img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* ===== VALUES ===== */
+    .values {
+      background: #F0FAF8;
+      padding: 80px 20px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #E0F0ED;
+    }
+
+    .value-emoji { font-size: 36px; margin-bottom: 12px; }
+    .value-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .value-card p { font-size: 13px; color: #6B7280; line-height: 1.5; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(150deg, #2EC4B6 0%, #1A936F 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .cta h2 { font-size: 36px; font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+    .cta p { font-size: 17px; opacity: 0.9; margin-bottom: 32px; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .cta .cta-row { justify-content: center; gap: 16px; flex-direction: column; align-items: center; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #1E1E2E;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer a:hover { color: #2EC4B6; }
+    .footer .copy { font-size: 13px; opacity: 0.5; margin-top: 8px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-left { padding: 40px 0 20px; }
+      .hero-right { justify-content: center; }
+      .hero .cta-row { justify-content: center; }
+      .hero .tagline { margin-left: auto; margin-right: auto; }
+      .hero h1 { font-size: 38px; }
+      .hero .tagline { font-size: 17px; }
+      .hero-phone { max-width: 260px; margin: 0 auto; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .highlight-grid { grid-template-columns: 1fr; text-align: center; }
+      .highlight-text .section-label, .highlight-text h2 { text-align: center; }
+      .highlight-phone { order: -1; }
+      .values-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .section-title { font-size: 28px; }
+      .cta h2 { font-size: 28px; }
+      .screenshot-item img { width: 180px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 32px; }
+      .hero-phone { max-width: 220px; }
+      .proof-row { gap: 24px; }
+      .screenshot-item img { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero-bg"></div>
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge fade-up">
+        <span>🇮🇳</span> Made in India with love
+      </div>
+      <br>
+      <img src="assets/icon.png" alt="Easara" class="hero-icon fade-up fade-up-delay-1">
+      <h1 class="fade-up fade-up-delay-1">Easara</h1>
+      <p class="tagline fade-up fade-up-delay-2">Plan your day. Protect your peace.<br>Tasks, wellness & AI — in one calm app.</p>
+      <div class="cta-row fade-up fade-up-delay-3">
+        <a href="#" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+          Get on Google Play
+        </a>
+        <a href="https://www.instagram.com/easara.app/" target="_blank" class="btn btn-outline">
+          Follow @easara.app
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-phone fade-up fade-up-delay-3">
+        <img src="assets/screenshots/home.png" alt="Easara Home Screen">
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <div class="proof-row">
+      <div class="proof-item">
+        <div class="proof-num">9+</div>
+        <div class="proof-label">Features built-in</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">5</div>
+        <div class="proof-label">Languages</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">7</div>
+        <div class="proof-label">Beautiful themes</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">0</div>
+        <div class="proof-label">Data collected</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI PLANNER HIGHLIGHT -->
+  <section class="highlight">
+    <div class="highlight-grid">
+      <div class="highlight-text">
+        <div class="section-label">AI-Powered</div>
+        <h2>Your AI assistant plans your perfect day</h2>
+        <p>Just tap "Plan My Day" — the AI reads your tasks, mood, and sleep quality, then builds an optimized schedule with wellness breaks built in.</p>
+        <div class="highlight-features">
+          <div class="highlight-feature"><span class="check">&#10003;</span> Schedules from current time, not 9 AM</div>
+          <div class="highlight-feature"><span class="check">&#10003;</span> Adds wellness breaks automatically</div>
+          <div class="highlight-feature"><span class="check">&#10003;</span> Adjusts for stress and poor sleep</div>
+          <div class="highlight-feature"><span class="check">&#10003;</span> 3 free plans per day</div>
+        </div>
+        <a href="#" class="btn btn-dark">Try Easara Free</a>
+      </div>
+      <div class="highlight-phone">
+        <img src="assets/screenshots/ai-planner.png" alt="AI Day Planner in action">
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything you need, nothing you don't</h2>
+    <p class="section-subtitle">One app for your tasks, mind, and growth. No clutter. No distractions.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-emoji">✨</div>
+        <h3>AI Day Planner</h3>
+        <p>One tap and AI builds your perfect schedule — based on your tasks, mood, and sleep.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">✅</div>
+        <h3>Smart Tasks</h3>
+        <p>Create, prioritize, drag to reorder. See your progress at a glance with visual indicators.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🎯</div>
+        <h3>Focus Timer</h3>
+        <p>Pomodoro timer with focus, short break & long break. Pick a task and lock in.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">😊</div>
+        <h3>Mood & Sleep</h3>
+        <p>Track how you feel and sleep quality. Spot patterns. Get personalized insights.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🧘</div>
+        <h3>Breathing</h3>
+        <p>4 guided techniques with beautiful animations. Box breathing, 4-7-8, calm down & energize.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">📔</div>
+        <h3>Journaling</h3>
+        <p>Free write, tag moods, reflect. Your private space to process thoughts and grow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🔥</div>
+        <h3>Streaks & XP</h3>
+        <p>Build daily streaks. Earn XP. Level up from Beginner to Legend. Share achievements.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🌸</div>
+        <h3>Cycle Tracker</h3>
+        <p>Period tracking with symptoms, predictions & insights. Optional and 100% private.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🎨</div>
+        <h3>7 Themes + Auto</h3>
+        <p>Ocean, Sage, Rose, Lavender, Sunset, Midnight, Teal — or Auto that shifts with your day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT SHOWCASE -->
+  <section class="showcase">
+    <div class="section-label">Screenshots</div>
+    <h2 class="section-title">Beautiful by design</h2>
+    <p class="section-subtitle">Every screen crafted with care. Smooth animations. Premium feel.</p>
+
+    <div class="screenshot-scroll">
+      <div class="screenshot-item">
+        <img src="assets/screenshots/ai-planner.png" alt="AI Planner" loading="lazy">
+        <div class="caption">AI Planner</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/home.png" alt="Home Screen" loading="lazy">
+        <div class="caption">Home</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/today.png" alt="Today Screen" loading="lazy">
+        <div class="caption">Today</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/focus.png" alt="Focus Timer" loading="lazy">
+        <div class="caption">Focus Timer</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/breathing.png" alt="Breathing Techniques" loading="lazy">
+        <div class="caption">Breathing</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/breathing-active.jpeg" alt="Breathing Exercise" loading="lazy">
+        <div class="caption">Breathe In</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/journal.jpeg" alt="Journal" loading="lazy">
+        <div class="caption">Journal</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/cycle.png" alt="Cycle Tracker" loading="lazy">
+        <div class="caption">Cycle Tracker</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="assets/screenshots/profile.png" alt="Profile & Themes" loading="lazy">
+        <div class="caption">Profile</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="section-label">Why Easara</div>
+    <h2 class="section-title">Built different</h2>
+    <p class="section-subtitle">Not another task app. A daily companion that cares about you.</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-emoji">🔒</div>
+        <h3>100% Private</h3>
+        <p>All data on your device. No account. No tracking. No cloud. No creepy stuff.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">🇮🇳</div>
+        <h3>Made in India</h3>
+        <p>Built by an indie developer for people who want to thrive, not just survive.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">🌐</div>
+        <h3>5 Languages</h3>
+        <p>English, Hindi, Marathi, Gujarati & Tamil. Your language, your experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to take control of your day?</h2>
+    <p>Join thousands who plan better, feel better, and grow every day with Easara.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+        Download on Google Play
+      </a>
+      <a href="https://www.instagram.com/easara.app/" target="_blank" class="btn btn-outline">Follow @easara.app</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://easara-app.github.io/easara-privacy/">Privacy Policy</a>
+      <a href="https://www.instagram.com/easara.app/">Instagram</a>
+      <a href="mailto:easara.app@gmail.com">Contact</a>
+    </div>
+    <p class="copy">&copy; 2026 AshVidya Digital. All rights reserved.</p>
+  </footer>
+
+  <!-- Scroll animations -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .value-card, .highlight-grid').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease-out';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
